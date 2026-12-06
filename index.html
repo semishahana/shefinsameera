@@ -6,16 +6,19 @@
   <title>Shefin Hassan &amp; Sameera — Wedding Reception</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-deep: #180608;
-      --bg-rich: #340c12;
+      --bg-deep: #120305;
+      --bg-rich: #340a11;
       --cream: #fdf8ef;
+      --cream-warm: #f6ecda;
       --gold: #c99e46;
-      --gold-bright: #efd28e;
-      --text-dark: #2b0f12;
-      --text-muted: #6c4a4d;
+      --gold-bright: #f5dc9b;
+      --gold-dark: #856018;
+      --maroon: #3b0d14;
+      --text-dark: #290c10;
+      --text-muted: #684649;
     }
 
     * {
@@ -26,7 +29,9 @@
 
     body {
       min-height: 100vh;
-      background: radial-gradient(circle at top, var(--bg-rich) 0%, var(--bg-deep) 80%);
+      background:
+        radial-gradient(circle at 50% 10%, rgba(201, 158, 70, 0.18), transparent 55%),
+        radial-gradient(circle at top, var(--bg-rich) 0%, var(--bg-deep) 88%);
       font-family: 'Plus Jakarta Sans', sans-serif;
       color: var(--text-dark);
       display: flex;
@@ -36,60 +41,85 @@
       overflow-x: hidden;
     }
 
+    /* Subtle floating gold sparkles */
+    .sparkles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(circle at 18% 24%, rgba(245, 220, 155, 0.28) 1px, transparent 2px),
+        radial-gradient(circle at 82% 18%, rgba(245, 220, 155, 0.25) 1.5px, transparent 2.5px),
+        radial-gradient(circle at 74% 78%, rgba(245, 220, 155, 0.22) 1px, transparent 2px),
+        radial-gradient(circle at 24% 82%, rgba(245, 220, 155, 0.25) 1.5px, transparent 2.5px);
+      z-index: 0;
+    }
+
     /* ENVELOPE STAGE */
     .envelope-wrap {
+      position: relative;
+      z-index: 2;
       width: 100%;
-      max-width: 430px;
+      max-width: 440px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      transition: opacity 0.45s ease, transform 0.45s ease;
+      transition: opacity 0.5s ease, transform 0.5s ease;
     }
 
     .envelope-wrap.hide {
       opacity: 0;
-      transform: scale(0.94);
+      transform: scale(0.93);
       pointer-events: none;
       position: absolute;
     }
 
-    .tap-label {
+    .env-header-arabic {
+      font-family: 'Amiri', serif;
+      font-size: 1.5rem;
       color: var(--gold-bright);
-      font-size: 0.78rem;
-      letter-spacing: 0.16em;
+      margin-bottom: 6px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+      direction: rtl;
+    }
+
+    .tap-label {
+      color: rgba(245, 220, 155, 0.88);
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
       margin-bottom: 24px;
       text-align: center;
-      animation: gentleFloat 2.2s infinite ease-in-out;
+      animation: gentleFloat 2.4s infinite ease-in-out;
     }
 
     @keyframes gentleFloat {
-      0%, 100% { opacity: 0.75; transform: translateY(0); }
-      50% { opacity: 1; transform: translateY(-3px); }
+      0%, 100% { opacity: 0.72; transform: translateY(0); }
+      50% { opacity: 1; transform: translateY(-4px); }
     }
 
     .envelope {
       position: relative;
-      width: 340px;
+      width: 348px;
       max-width: 92vw;
-      height: 222px;
+      height: 230px;
       cursor: pointer;
-      perspective: 1100px;
-      filter: drop-shadow(0 24px 42px rgba(0, 0, 0, 0.62));
-      transition: transform 0.3s ease;
+      perspective: 1200px;
+      filter: drop-shadow(0 28px 50px rgba(0, 0, 0, 0.75));
+      transition: transform 0.35s ease;
     }
 
     .envelope:hover {
-      transform: translateY(-4px);
+      transform: translateY(-5px);
     }
 
     .env-back {
       position: absolute;
       inset: 0;
-      background: linear-gradient(160deg, #4f151d, #27070b);
-      border: 1px solid rgba(201, 158, 70, 0.5);
-      border-radius: 12px;
+      background: linear-gradient(155deg, #591720, #230609);
+      border: 1.5px solid rgba(245, 220, 155, 0.65);
+      border-radius: 14px;
+      box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.5);
     }
 
     .env-card-peek {
@@ -98,9 +128,9 @@
       right: 16px;
       top: 16px;
       bottom: 12px;
-      background: var(--cream);
-      border-radius: 8px;
-      border: 1px solid rgba(201, 158, 70, 0.6);
+      background: linear-gradient(180deg, #fffdf9, var(--cream));
+      border-radius: 10px;
+      border: 1.5px solid rgba(201, 158, 70, 0.75);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -108,23 +138,30 @@
       padding: 12px;
       text-align: center;
       z-index: 2;
-      transition: transform 0.82s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.22);
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .peek-arabic {
+      font-family: 'Amiri', serif;
+      font-size: 1.12rem;
+      color: var(--gold-dark);
+      margin-bottom: 2px;
     }
 
     .peek-names {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.42rem;
-      font-weight: 700;
-      color: #340c12;
+      font-family: 'Great Vibes', cursive;
+      font-size: 1.85rem;
+      color: var(--maroon);
       line-height: 1.15;
     }
 
     .peek-sub {
-      font-size: 0.68rem;
-      letter-spacing: 0.14em;
+      font-size: 0.64rem;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--text-muted);
-      margin-top: 5px;
+      margin-top: 4px;
     }
 
     .env-pockets {
@@ -132,30 +169,30 @@
       inset: 0;
       z-index: 3;
       pointer-events: none;
-      border-radius: 12px;
+      border-radius: 14px;
       overflow: hidden;
     }
 
     .pocket-left {
       position: absolute;
       inset: 0;
-      background: linear-gradient(135deg, #611b24, #3a0d13);
+      background: linear-gradient(135deg, #691c27, #3a0c13);
       clip-path: polygon(0 0, 52% 55%, 0 100%);
     }
 
     .pocket-right {
       position: absolute;
       inset: 0;
-      background: linear-gradient(225deg, #54171f, #310a0f);
+      background: linear-gradient(225deg, #5a1821, #30090f);
       clip-path: polygon(100% 0, 48% 55%, 100% 100%);
     }
 
     .pocket-bottom {
       position: absolute;
       inset: 0;
-      background: linear-gradient(0deg, #26070a, #49131a);
+      background: linear-gradient(0deg, #210508, #4d131b);
       clip-path: polygon(0 100%, 50% 43%, 100% 100%);
-      border-top: 1px solid rgba(201, 158, 70, 0.38);
+      border-top: 1px solid rgba(245, 220, 155, 0.48);
     }
 
     .env-flap {
@@ -163,33 +200,37 @@
       top: 0;
       left: 0;
       right: 0;
-      height: 122px;
-      background: linear-gradient(180deg, #681d27, #3e0e15);
+      height: 126px;
+      background: linear-gradient(180deg, #721f2b, #3e0d14);
       clip-path: polygon(0 0, 100% 0, 50% 100%);
       transform-origin: top center;
-      transition: transform 0.68s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.1s linear 0.34s;
+      transition: transform 0.72s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.1s linear 0.36s;
       z-index: 4;
-      border-bottom: 1px solid rgba(201, 158, 70, 0.45);
+      border-bottom: 1px solid rgba(245, 220, 155, 0.55);
     }
 
     .wax-seal {
       position: absolute;
       left: 50%;
-      top: 95px;
+      top: 98px;
       transform: translate(-50%, -50%);
-      width: 58px;
-      height: 58px;
+      width: 66px;
+      height: 66px;
       border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, var(--gold-bright), var(--gold) 65%, #967022);
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5), inset 0 0 0 2px rgba(255, 249, 228, 0.65);
+      background: radial-gradient(circle at 30% 28%, #fff4d2, var(--gold-bright) 38%, var(--gold) 72%, #855e14);
+      box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.6),
+        inset 0 0 0 2px rgba(255, 252, 240, 0.8),
+        inset 0 0 0 5px rgba(133, 96, 24, 0.35);
       display: flex;
       align-items: center;
       justify-content: center;
       z-index: 5;
-      color: #2b0a0e;
+      color: #29090d;
       font-family: 'Cormorant Garamond', serif;
       font-weight: 700;
-      font-size: 1.08rem;
+      font-size: 1.16rem;
+      letter-spacing: 0.04em;
       transition: opacity 0.35s ease, transform 0.35s ease;
     }
 
@@ -200,39 +241,44 @@
 
     .envelope.opened .wax-seal {
       opacity: 0;
-      transform: translate(-50%, -50%) scale(0.55);
+      transform: translate(-50%, -50%) scale(0.45);
       pointer-events: none;
     }
 
     .envelope.opened .env-card-peek {
-      transform: translateY(-80px);
+      transform: translateY(-92px);
       z-index: 3;
     }
 
     .open-btn {
       margin-top: 28px;
-      background: transparent;
+      background: linear-gradient(135deg, rgba(201, 158, 70, 0.22), rgba(201, 158, 70, 0.08));
       color: var(--gold-bright);
-      border: 1px solid rgba(201, 158, 70, 0.72);
-      padding: 10px 26px;
+      border: 1px solid rgba(245, 220, 155, 0.78);
+      padding: 11px 30px;
       border-radius: 999px;
-      font-size: 0.82rem;
-      letter-spacing: 0.12em;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
       cursor: pointer;
-      transition: background 0.25s ease;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+      transition: all 0.25s ease;
     }
 
     .open-btn:hover {
-      background: rgba(201, 158, 70, 0.16);
+      background: rgba(201, 158, 70, 0.3);
+      transform: translateY(-2px);
     }
 
     /* FULL INVITATION CARD */
     .card-section {
+      position: relative;
+      z-index: 2;
       display: none;
       width: 100%;
-      max-width: 460px;
-      animation: cardReveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      max-width: 470px;
+      animation: cardReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     .card-section.show {
@@ -242,7 +288,7 @@
     @keyframes cardReveal {
       from {
         opacity: 0;
-        transform: translateY(30px) scale(0.97);
+        transform: translateY(34px) scale(0.97);
       }
       to {
         opacity: 1;
@@ -251,31 +297,57 @@
     }
 
     .card {
-      background: var(--cream);
-      border-radius: 16px;
-      padding: 28px 20px;
-      box-shadow: 0 26px 60px rgba(0, 0, 0, 0.62), 0 0 0 1px rgba(201, 158, 70, 0.5);
+      background: linear-gradient(180deg, #fffdf9 0%, var(--cream) 55%, var(--cream-warm) 100%);
+      border-radius: 20px;
+      padding: 13px;
+      box-shadow:
+        0 30px 68px rgba(0, 0, 0, 0.72),
+        0 0 0 1.5px rgba(245, 220, 155, 0.75);
       text-align: center;
     }
 
     .card-border {
-      border: 1px solid rgba(201, 158, 70, 0.6);
-      border-radius: 12px;
-      padding: 24px 16px;
+      border: 1.5px solid rgba(201, 158, 70, 0.75);
+      border-radius: 14px;
+      padding: 26px 18px 24px;
+      position: relative;
     }
 
-    .bismillah {
+    /* Ornamental Gold Corners */
+    .corner {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      border-color: var(--gold);
+      border-style: solid;
+      pointer-events: none;
+    }
+    .corner.tl { top: 8px; left: 8px; border-width: 2px 0 0 2px; border-top-left-radius: 6px; }
+    .corner.tr { top: 8px; right: 8px; border-width: 2px 2px 0 0; border-top-right-radius: 6px; }
+    .corner.bl { bottom: 8px; left: 8px; border-width: 0 0 2px 2px; border-bottom-left-radius: 6px; }
+    .corner.br { bottom: 8px; right: 8px; border-width: 0 2px 2px 0; border-bottom-right-radius: 6px; }
+
+    .bismillah-ar {
+      font-family: 'Amiri', serif;
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: var(--maroon);
+      line-height: 1.6;
+      direction: rtl;
+    }
+
+    .bismillah-tr {
       font-family: 'Cormorant Garamond', serif;
       font-style: italic;
-      font-size: 1rem;
+      font-size: 0.96rem;
       color: var(--text-muted);
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
     .parents {
-      font-weight: 600;
-      font-size: 0.95rem;
-      color: #340c12;
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--maroon);
     }
 
     .address {
@@ -286,62 +358,78 @@
 
     .phones {
       font-size: 0.78rem;
-      font-weight: 500;
-      color: #48131a;
-      margin-top: 3px;
+      font-weight: 600;
+      color: #4f131b;
+      margin-top: 4px;
     }
 
     .invite-note {
       font-family: 'Cormorant Garamond', serif;
       font-style: italic;
-      font-size: 0.96rem;
+      font-size: 1.02rem;
       color: var(--text-muted);
-      margin: 14px 0 10px;
+      margin: 15px 0 10px;
       line-height: 1.45;
     }
 
-    .name-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 2.15rem;
-      font-weight: 700;
-      color: #340c12;
-      line-height: 1.1;
+    .name-script {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.75rem;
+      font-weight: 400;
+      color: var(--maroon);
+      line-height: 1.12;
+      margin: 2px 0;
     }
 
     .grandparents {
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       color: var(--text-muted);
       line-height: 1.45;
-      margin-top: 4px;
+      margin-top: 3px;
     }
 
     .amp {
       font-family: 'Cormorant Garamond', serif;
       font-style: italic;
-      font-size: 1.45rem;
-      color: var(--gold);
-      margin: 8px 0;
+      font-size: 1.55rem;
+      color: var(--gold-dark);
+      margin: 6px 0;
     }
 
     .bride-info {
-      font-size: 0.8rem;
+      font-size: 0.81rem;
       color: var(--text-dark);
       line-height: 1.45;
       margin-top: 4px;
     }
 
-    .divider {
+    .ornament-line {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 18px 0;
+    }
+
+    .ornament-line span {
       height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(201, 158, 70, 0.75), transparent);
-      margin: 20px 0;
+      flex: 1;
+      background: linear-gradient(90deg, transparent, rgba(201, 158, 70, 0.85), transparent);
+    }
+
+    .ornament-diamond {
+      width: 7px;
+      height: 7px;
+      background: var(--gold);
+      transform: rotate(45deg);
     }
 
     .event-title {
       font-size: 0.75rem;
-      letter-spacing: 0.2em;
+      letter-spacing: 0.24em;
       text-transform: uppercase;
-      font-weight: 600;
-      color: #7a5816;
+      font-weight: 700;
+      color: var(--gold-dark);
       margin-bottom: 10px;
     }
 
@@ -354,43 +442,43 @@
     }
 
     .date-side {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: #48131a;
-      min-width: 86px;
+      color: #4f131b;
+      min-width: 88px;
     }
 
     .date-day {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 2.6rem;
+      font-size: 2.75rem;
       font-weight: 700;
-      color: #340c12;
+      color: var(--maroon);
       line-height: 1;
-      padding: 0 10px;
-      border-left: 1px solid rgba(201, 158, 70, 0.55);
-      border-right: 1px solid rgba(201, 158, 70, 0.55);
+      padding: 0 13px;
+      border-left: 1.5px solid rgba(201, 158, 70, 0.7);
+      border-right: 1.5px solid rgba(201, 158, 70, 0.7);
     }
 
     .hijri-date {
       font-size: 0.8rem;
       color: var(--text-muted);
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
     .event-time {
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: #340c12;
-      margin-bottom: 16px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--maroon);
+      margin-bottom: 14px;
     }
 
     .venue-name {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.45rem;
+      font-size: 1.55rem;
       font-weight: 700;
-      color: #340c12;
+      color: var(--maroon);
     }
 
     .venue-place {
@@ -405,24 +493,33 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      background: linear-gradient(135deg, #48131a, #28080c);
+      background: linear-gradient(135deg, #54151e, #26060a);
       color: var(--gold-bright);
       text-decoration: none;
-      padding: 11px 22px;
+      padding: 11px 24px;
       border-radius: 999px;
-      font-size: 0.84rem;
-      font-weight: 500;
-      border: 1px solid rgba(201, 158, 70, 0.55);
-      box-shadow: 0 8px 18px rgba(52, 12, 18, 0.25);
-      transition: transform 0.2s ease;
+      font-size: 0.83rem;
+      font-weight: 600;
+      border: 1px solid rgba(245, 220, 155, 0.65);
+      box-shadow: 0 8px 22px rgba(52, 12, 18, 0.3);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
     .map-btn:hover {
       transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(52, 12, 18, 0.38);
+    }
+
+    .dua-arabic {
+      font-family: 'Amiri', serif;
+      font-size: 1.15rem;
+      color: var(--gold-dark);
+      margin-top: 18px;
+      direction: rtl;
     }
 
     .closing-note {
-      margin-top: 20px;
+      margin-top: 4px;
       font-family: 'Cormorant Garamond', serif;
       font-style: italic;
       font-size: 0.98rem;
@@ -438,12 +535,12 @@
       background: none;
       border: none;
       color: var(--gold-bright);
-      font-size: 0.78rem;
-      letter-spacing: 0.08em;
+      font-size: 0.76rem;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       cursor: pointer;
       text-decoration: underline;
-      opacity: 0.82;
+      opacity: 0.88;
     }
 
     .replay-btn:hover {
@@ -452,12 +549,16 @@
   </style>
 </head>
 <body>
+  <div class="sparkles"></div>
+
   <div class="envelope-wrap" id="envelopeWrap">
-    <div class="tap-label">Tap the envelope to open</div>
+    <div class="env-header-arabic">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+    <div class="tap-label">Tap the seal to open invitation</div>
 
     <div class="envelope" id="envelope" onclick="openEnvelope()" role="button" tabindex="0" aria-label="Open wedding invitation">
       <div class="env-back"></div>
       <div class="env-card-peek">
+        <div class="peek-arabic">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
         <div class="peek-names">Shefin &amp; Sameera</div>
         <div class="peek-sub">Wedding Reception • 26 Dec 2026</div>
       </div>
@@ -476,7 +577,13 @@
   <main class="card-section" id="cardSection">
     <article class="card">
       <div class="card-border">
-        <div class="bismillah">Bismillahir Rahmanir Rahim</div>
+        <span class="corner tl"></span>
+        <span class="corner tr"></span>
+        <span class="corner bl"></span>
+        <span class="corner br"></span>
+
+        <div class="bismillah-ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+        <div class="bismillah-tr">Bismillahir Rahmanir Rahim</div>
 
         <div>
           <div class="parents">Mr. Abdul Gafoor C &amp; Mrs. Rasheedha C</div>
@@ -488,20 +595,24 @@
           cordially solicit your esteemed presence with family on the auspicious occasion of the wedding reception of our son
         </p>
 
-        <h1 class="name-title">Shefin Hassan</h1>
+        <h1 class="name-script">Shefin Hassan</h1>
         <p class="grandparents">
           Grand S/o late Alavi C &amp; late Kadheeshabi P, late Hassan Koya C &amp; Kuttibi C
         </p>
 
         <div class="amp">&amp;</div>
 
-        <h2 class="name-title">Sameera</h2>
+        <h2 class="name-script">Sameera</h2>
         <p class="bride-info">
           D/o M C Badar &amp; M P Sereena<br />
           <span class="address">Darussalam, Payyanathupadam, Meenchanda</span>
         </p>
 
-        <div class="divider"></div>
+        <div class="ornament-line">
+          <span></span>
+          <div class="ornament-diamond"></div>
+          <span></span>
+        </div>
 
         <div class="event-title">Wedding Reception</div>
 
@@ -514,7 +625,11 @@
         <div class="hijri-date">Rajab 17, 1448</div>
         <div class="event-time">12:00 PM – 3:00 PM</div>
 
-        <div class="divider"></div>
+        <div class="ornament-line">
+          <span></span>
+          <div class="ornament-diamond"></div>
+          <span></span>
+        </div>
 
         <div class="venue-name">Alankar Auditorium</div>
         <div class="venue-place">Vattakkinar, Calicut</div>
@@ -523,7 +638,8 @@
           📍 Open Location Map
         </a>
 
-        <p class="closing-note">Sharing Happiness - Relatives and Friends</p>
+        <div class="dua-arabic">بَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</div>
+        <p class="closing-note">Sharing Happiness — Relatives and Friends</p>
       </div>
     </article>
 
@@ -545,7 +661,7 @@
         wrap.classList.add('hide');
         card.classList.add('show');
         window.scrollTo({ top: 0, behavior: 'smooth' });
-      }, 820);
+      }, 880);
     }
 
     function resetEnvelope() {
@@ -562,3 +678,5 @@
   </script>
 </body>
 </html>
+
+   
